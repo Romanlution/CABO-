@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CABO 计分器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        
+        <!-- === 第一阶段：设置页面 (Step 1) === -->
+        <div id="page-setup" class="page-setup">
+            <!-- 顶部导航栏 -->
+            <div class="nav-bar">
+                <div class="nav-content">
+                    <div class="nav-title">CABO 计分器</div>
+                </div>
+            </div>
+            
+            <!-- 设置内容区域 -->
+            <div class="setup-body">
+                
+                <!-- 板块：选择玩家人数 -->
+                <div class="section-block">
+                    <span class="section-title">玩家人数</span>
+                    <div class="count-options" id="count-options">
+                        <!-- JS 将处理 active 类 -->
+                        <div class="count-btn active" onclick="app.selectCount(2)" data-count="2">2 人</div>
+                        <div class="count-btn" onclick="app.selectCount(3)" data-count="3">3 人</div>
+                        <div class="count-btn" onclick="app.selectCount(4)" data-count="4">4 人</div>
+                    </div>
+                </div>
+
+                <!-- 板块：输入玩家昵称 -->
+                <div class="section-block">
+                    <span class="section-title">玩家昵称</span>
+                    <div class="name-list" id="name-list">
+                        <!-- JS 动态生成输入框 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部按钮区域 -->
+            <div class="footer-btn-area">
+                <button class="big-blue-btn" onclick="app.startGame()">开始游戏</button>
+            </div>
+        </div>
+
+        <!-- === 第二阶段：游戏主页面 (Step 2) === -->
+        <div id="page-game" class="page-game hidden">
+            <!-- 顶部导航栏 (带返回) -->
+            <div class="nav-bar">
+                <div class="nav-content">
+                    <div class="back-btn" onclick="app.backToSetup()">
+                        <span class="back-icon"></span>
+                    </div>
+                    <div class="nav-title">CABO 计分器</div>
+                </div>
+            </div>
+
+            <!-- 顶部玩家分数卡片区域 -->
+            <div class="game-header-area">
+                 <!-- 左侧重置/刷新按钮 -->
+                 <div class="header-left-col">
+                    <div class="reset-btn-round" onclick="app.resetGame()">
+                        <img class="icon-refresh-small" src="assets/icons/refresh-line.svg">
+                    </div>
+                 </div>
+                 <!-- 右侧玩家卡片列表 -->
+                 <div class="header-players-row" id="header-players-row">
+                    <!-- JS 动态生成 -->
+                 </div>
+            </div>
+
+            <!-- 游戏记录滚动区域 -->
+            <div class="game-body-scroll" id="game-body-scroll">
+                <!-- JS 动态生成轮次记录 -->
+                <div id="rounds-container"></div>
+                
+                <div id="game-ended-msg" class="game-ended-row hidden">
+                    <span>—— 游戏已结束 ——</span>
+                </div>
+                
+                <div style="height: 90px;"></div> 
+            </div>
+
+            <!-- 底部悬浮按钮：新一轮 -->
+            <div class="footer-btn-area" id="new-round-btn-area">
+                <button class="big-blue-btn" onclick="app.openModal()">新一轮</button>
+            </div>
+        </div>
+
+        <!-- === 弹窗：录入分数 === -->
+        <div class="modal-mask hidden" id="modal-mask">
+            <div class="modal-content">
+                <div class="modal-title" id="modal-title">Round 1</div>
+                
+                <!-- 第一部分：选择谁呼叫了 CABO -->
+                <div class="modal-section">
+                    <span class="section-label">谁呼唤了 CABO ?</span>
+                    <div class="caller-scroll">
+                        <div class="caller-scroll-inner" id="caller-list">
+                            <!-- JS 动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二部分：填写每个玩家的分数 -->
+                <div class="modal-section">
+                    <span class="section-label">填写玩家牌面得分</span>
+                    <div class="inputs-row" id="score-inputs-row">
+                        <!-- JS 动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 弹窗底部按钮 -->
+                <div class="modal-footer">
+                    <button class="modal-btn btn-outline" onclick="app.closeModal()">返回</button>
+                    <button class="modal-btn btn-primary" onclick="app.submitRound()">记录</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- === 弹窗：游戏结束结算 === -->
+        <div class="modal-mask hidden" id="game-over-mask">
+            <div class="modal-content game-over-content">
+                <div class="game-over-header">
+                    <img class="icon-trophy" src="assets/icons/trophy.svg">
+                    <span class="game-over-title">游戏结束</span>
+                </div>
+                
+                <div class="winner-section">
+                    <span class="winner-label">最终赢家</span>
+                    <span class="winner-name" id="winner-name"></span>
+                    <span class="winner-score" id="winner-score"></span>
+                </div>
+
+                <div class="loser-list" id="loser-list">
+                    <!-- JS 动态生成 -->
+                </div>
+
+                <div class="modal-footer">
+                    <button class="modal-btn btn-outline" onclick="app.closeGameOverModal()">查看详情</button>
+                    <button class="modal-btn btn-primary" onclick="app.resetGame()">重新开始</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
